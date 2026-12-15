@@ -23,6 +23,10 @@ npm run setup      # bangun data/kuhp.db dari data/kuhp.json + validasi (±5 det
 npm run dev        # buka http://localhost:3000
 ```
 
+**Windows:** setelah `git clone`, cukup klik dua kali **`start-kuhp.bat`** — skrip ini memasang
+dependensi, membangun database, build, menjalankan server, dan membuka peramban secara otomatis
+(lihat [§3](#3-menjalankan)).
+
 Data teks pasal (`data/kuhp.json`) sudah ada di repositori, jadi **tidak perlu internet**
 untuk pemasangan selain `npm install`.
 
@@ -63,6 +67,19 @@ Tidak ada modul native yang perlu dikompilasi (tanpa Python / Visual Studio Buil
    dan riwayat pencarian Anda.
 
 ## 3. Menjalankan
+
+**Windows — `start-kuhp.bat` (paling mudah):**
+
+| Perintah | Fungsi |
+|---|---|
+| klik dua kali `start-kuhp.bat` | jalankan di <http://localhost:3000> dan buka peramban |
+| `start-kuhp.bat 4000` | pakai port lain |
+| `start-kuhp.bat rebuild` | build ulang dulu — **wajib setelah `git pull` atau mengubah kode** |
+
+Pertama kali: memeriksa Node.js 22.13+ → `npm install` → `npm run setup` → `npm run build`
+(±2 menit). Selanjutnya server langsung siap dalam beberapa detik. Bila aplikasi sudah
+berjalan, skrip hanya membuka peramban. Tutup jendela atau `Ctrl+C` untuk berhenti.
+Set `KUHP_NO_BROWSER=1` agar peramban tidak dibuka otomatis.
 
 **Pemakaian sehari-hari (disarankan — lebih cepat):**
 ```bash
@@ -156,6 +173,7 @@ app/              halaman: /, /cari, /pasal/[nomor], /daftar-isi, /tersimpan, /a
 app/components/   komponen klien (filter, tema, kutipan, pintasan, saringan daftar isi)
 db/               skema SQL + kueri (node:sqlite, tanpa ORM)
 lib/              parser kueri, deteksi rujukan antar-pasal
+start-kuhp.bat    peluncur Windows (setup + build + start + buka peramban)
 scripts/          ingest, seed, validate, bench, compare-pdf
                   (+ skrip riset lama: inspect-*, probe-*)
 data/             kuhp.json (di-commit), kuhp.db (dibangun), sumber/ (tidak di-commit)
@@ -168,7 +186,10 @@ docs/             dokumen perencanaan (Indonesia + Korea)
 ## 🇰🇷 빠른 설치 (한국어)
 
 1. **Node.js 22.13 이상**(권장 24 LTS)과 Git을 설치합니다. `node -v`로 확인하세요.
-2. 아래를 순서대로 실행합니다.
+2. **Windows라면 `git clone` 후 `start-kuhp.bat`을 더블클릭하면 끝입니다.** 처음에는 설치·DB 생성·빌드를 자동으로 하고(약 2분) 브라우저를 엽니다. 다음부터는 몇 초 만에 뜹니다.
+   - 다른 포트: `start-kuhp.bat 4000`
+   - `git pull`로 코드를 받은 뒤에는 반드시 `start-kuhp.bat rebuild`
+3. 배치파일 없이 직접 실행하려면 아래를 순서대로 실행합니다.
    ```bash
    git clone https://github.com/smartdidori/KUHP_viewer.git
    cd KUHP_viewer
@@ -177,7 +198,7 @@ docs/             dokumen perencanaan (Indonesia + Korea)
    npm run build
    npm start          # 브라우저에서 http://localhost:3000
    ```
-3. 개발할 때는 `npm run build`/`npm start` 대신 `npm run dev`를 씁니다.
+4. 개발할 때는 `npm run build`/`npm start` 대신 `npm run dev`를 씁니다.
 
 - 북마크·메모·검색 기록은 `data/kuhp.db`에 저장됩니다. 백업하려면 서버를 끄고 이 파일을 복사하세요.
 - `npm run setup`을 다시 실행할 때는 **서버를 먼저 끄세요**(Windows에서는 DB 파일이 잠깁니다). 북마크와 메모는 유지됩니다.
