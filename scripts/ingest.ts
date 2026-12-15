@@ -249,7 +249,8 @@ async function main() {
       sumberUrl: FULL_PAGE_URL,
       sumberTeks: "pasal.id (naskah asli UU 1/2023)",
       sumberResmiUrl: "https://peraturan.bpk.go.id/Download/287456/UU%20Nomor%201%20Tahun%202023.pdf",
-      checksum: sha256(PDF_PATH),
+      // The official PDF is optional (not in git); download it from sumberResmiUrl to record its checksum.
+      checksum: fs.existsSync(PDF_PATH) ? sha256(PDF_PATH) : null,
       checksumSumberTeks: sha256(FULL_PAGE_PATH),
       extractedAt: new Date().toISOString(),
     },
