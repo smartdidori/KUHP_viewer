@@ -1,6 +1,6 @@
 {
   "name": "kuhp-search",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -13,7 +13,8 @@
     "validate": "tsx scripts/validate.ts",
     "pipeline": "npm run ingest && npm run seed && npm run validate",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "package": "node scripts/package.mjs"
   },
   "dependencies": {
     "next": "15.2.4",

@@ -13,7 +13,23 @@ Aplikasi web lokal untuk mencari, membaca, dan menelusuri pasal-pasal
 
 ---
 
-## Pemasangan cepat
+## Paket siap pakai (Windows, tanpa memasang apa pun)
+
+Unduh `KUHP-Viewer-<versi>-win-x64.zip`, ekstrak ke Dokumen/Desktop, lalu klik dua kali
+**`KUHP-Viewer.bat`**. Node.js, database 624 pasal, dan PDF resmi sudah disertakan; tidak perlu
+internet. Petunjuk lengkap ada di `BACA-SAYA.txt` di dalam paket.
+
+Membuat paket sendiri (Windows, Node 22.13+, PDF resmi di `data/sumber/UU-1-2023-KUHP.pdf`):
+
+```bash
+npm run package    # → dist/KUHP-Viewer-<versi>-win-x64/ dan .zip (±60 MB)
+```
+
+Isi: `node/node.exe` (runtime yang sedang dipakai), server Next.js *standalone*, database bersih
+(tanpa bookmark/riwayat), PDF resmi di `app/public/` (ditautkan dari kaki halaman aplikasi),
+peluncur, dan petunjuk dwibahasa. Server hanya mendengarkan di `127.0.0.1`.
+
+## Pemasangan cepat (dari kode sumber)
 
 ```bash
 git clone https://github.com/smartdidori/KUHP_viewer.git
@@ -174,7 +190,8 @@ app/components/   komponen klien (filter, tema, kutipan, pintasan, saringan daft
 db/               skema SQL + kueri (node:sqlite, tanpa ORM)
 lib/              parser kueri, deteksi rujukan antar-pasal
 start-kuhp.bat    peluncur Windows (setup + build + start + buka peramban)
-scripts/          ingest, seed, validate, bench, compare-pdf
+scripts/          ingest, seed, validate, bench, compare-pdf, package
+scripts/dist/     peluncur & BACA-SAYA.txt untuk paket portabel
                   (+ skrip riset lama: inspect-*, probe-*)
 data/             kuhp.json (di-commit), kuhp.db (dibangun), sumber/ (tidak di-commit)
 tests/            uji unit (Vitest) + tests/e2e (Playwright)
@@ -186,10 +203,11 @@ docs/             dokumen perencanaan (Indonesia + Korea)
 ## 🇰🇷 빠른 설치 (한국어)
 
 1. **Node.js 22.13 이상**(권장 24 LTS)과 Git을 설치합니다. `node -v`로 확인하세요.
-2. **Windows라면 `git clone` 후 `start-kuhp.bat`을 더블클릭하면 끝입니다.** 처음에는 설치·DB 생성·빌드를 자동으로 하고(약 2분) 브라우저를 엽니다. 다음부터는 몇 초 만에 뜹니다.
+2. **설치 없이 쓰려면 배포본 ZIP**(`KUHP-Viewer-<버전>-win-x64.zip`)을 압축 해제하고 `KUHP-Viewer.bat`을 더블클릭하세요. Node.js·DB·공식 PDF가 모두 들어 있습니다. 배포본 만들기: `npm run package`.
+3. **소스에서 실행할 때 Windows라면 `git clone` 후 `start-kuhp.bat`을 더블클릭하면 끝입니다.** 처음에는 설치·DB 생성·빌드를 자동으로 하고(약 2분) 브라우저를 엽니다. 다음부터는 몇 초 만에 뜹니다.
    - 다른 포트: `start-kuhp.bat 4000`
    - `git pull`로 코드를 받은 뒤에는 반드시 `start-kuhp.bat rebuild`
-3. 배치파일 없이 직접 실행하려면 아래를 순서대로 실행합니다.
+4. 배치파일 없이 직접 실행하려면 아래를 순서대로 실행합니다.
    ```bash
    git clone https://github.com/smartdidori/KUHP_viewer.git
    cd KUHP_viewer
@@ -198,7 +216,7 @@ docs/             dokumen perencanaan (Indonesia + Korea)
    npm run build
    npm start          # 브라우저에서 http://localhost:3000
    ```
-4. 개발할 때는 `npm run build`/`npm start` 대신 `npm run dev`를 씁니다.
+5. 개발할 때는 `npm run build`/`npm start` 대신 `npm run dev`를 씁니다.
 
 - 북마크·메모·검색 기록은 `data/kuhp.db`에 저장됩니다. 백업하려면 서버를 끄고 이 파일을 복사하세요.
 - `npm run setup`을 다시 실행할 때는 **서버를 먼저 끄세요**(Windows에서는 DB 파일이 잠깁니다). 북마크와 메모는 유지됩니다.

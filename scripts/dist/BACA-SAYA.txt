@@ -1,0 +1,99 @@
+KUHP Viewer {{VERSION}} — UU No. 1 Tahun 2023 tentang KUHP
+Paket portabel Windows (64-bit) · dibuat {{DATE}} · Node.js {{NODE}} disertakan
+
+========================================================================
+ BAHASA INDONESIA
+========================================================================
+
+CARA MEMAKAI
+  1. Ekstrak seluruh ZIP ke folder yang dapat ditulis, mis. Dokumen atau Desktop
+     (JANGAN ke "Program Files", dan jangan dijalankan langsung dari dalam ZIP).
+  2. Klik dua kali  KUHP-Viewer.bat
+  3. Peramban terbuka otomatis di http://localhost:3000
+  4. Untuk berhenti: tutup jendela hitam (konsol) atau tekan Ctrl+C.
+
+  Tidak perlu memasang Node.js atau koneksi internet.
+  Port lain: buka Command Prompt di folder ini lalu ketik  KUHP-Viewer.bat 4000
+
+ISI PAKET
+  KUHP-Viewer.bat               peluncur
+  node\node.exe                 runtime Node.js (MIT License, lihat node\LICENSE)
+  app\                          aplikasi (server Next.js)
+  app\data\kuhp.db              database: 624 pasal + penjelasan, juga menyimpan
+                                bookmark, catatan, dan riwayat pencarian Anda
+  app\public\UU-1-2023-KUHP.pdf  PDF resmi (salinan BPK) — juga dapat dibuka dari
+                                tautan "PDF resmi UU 1/2023" di bagian bawah aplikasi
+
+CADANGAN & PEMBARUAN
+  - Bookmark dan catatan tersimpan di  app\data\kuhp.db
+  - Mencadangkan: tutup aplikasi, lalu salin berkas tersebut.
+  - Memasang versi baru: ekstrak versi baru, lalu salin kuhp.db lama ke
+    app\data\ pada versi baru — HANYA jika Anda ingin membawa bookmark/catatan
+    dan teks pasal di versi baru tidak berubah. Bila ragu, catat bookmark Anda
+    secara manual dari halaman "Tersimpan".
+
+PINTASAN
+  /  atau Ctrl+K  cari       j / k  pindah hasil      Enter  buka
+  s  simpan pasal            c  salin kutipan         Esc    keluar dari kotak isian
+
+MASALAH UMUM
+  - Jendela langsung tertutup / "tidak dapat ditulis": pindahkan folder ke Dokumen.
+  - Windows SmartScreen memperingatkan: klik "More info" > "Run anyway"
+    (berkas .bat tidak ditandatangani).
+  - "address already in use": port 3000 terpakai -> KUHP-Viewer.bat 4000
+  - Peramban tidak terbuka: buka manual http://localhost:3000
+
+CATATAN HUKUM
+  Alat bantu baca, BUKAN nasihat hukum. Teks yang dimuat adalah naskah asli
+  UU No. 1 Tahun 2023 (sumber teks: pasal.id) dan belum memuat perubahan
+  UU 1/2026 maupun putusan Mahkamah Konstitusi. Untuk kepastian hukum, rujuk
+  Lembaran Negara / salinan resmi.
+
+  Kode sumber: https://github.com/smartdidori/KUHP_viewer
+
+========================================================================
+ 한국어
+========================================================================
+
+사용 방법
+  1. ZIP 전체를 쓰기 가능한 폴더(문서, 바탕화면 등)에 압축 해제합니다.
+     ("Program Files"에 두거나 ZIP 안에서 바로 실행하지 마세요.)
+  2. KUHP-Viewer.bat 을 더블클릭합니다.
+  3. 브라우저가 자동으로 http://localhost:3000 을 엽니다.
+  4. 종료: 검은 콘솔 창을 닫거나 Ctrl+C.
+
+  Node.js 설치나 인터넷 연결이 필요 없습니다.
+  다른 포트: 이 폴더에서 명령 프롬프트를 열고  KUHP-Viewer.bat 4000
+
+구성
+  KUHP-Viewer.bat               실행 파일
+  node\node.exe                 Node.js 런타임 (MIT 라이선스, node\LICENSE)
+  app\                          앱 (Next.js 서버)
+  app\data\kuhp.db              DB: 조문 624개 + 해설. 북마크·메모·검색 기록도 여기에 저장됨
+  app\public\UU-1-2023-KUHP.pdf  공식 PDF (BPK 사본). 앱 하단 "PDF resmi UU 1/2023"
+                                링크로도 열 수 있음
+
+백업과 업데이트
+  - 북마크와 메모는  app\data\kuhp.db  에 저장됩니다.
+  - 백업: 앱을 끄고 이 파일을 복사하세요.
+  - 새 버전 설치: 새 버전을 압축 해제한 뒤, 북마크·메모를 옮기고 싶을 때만
+    기존 kuhp.db 를 새 버전의 app\data\ 에 덮어쓰세요(새 버전에서 조문 텍스트가
+    바뀌지 않은 경우에 한함). 애매하면 "Tersimpan(저장됨)" 화면에서 북마크를
+    따로 기록해 두세요.
+
+단축키
+  / 또는 Ctrl+K 검색    j / k 결과 이동    Enter 열기
+  s 조문 저장           c 인용 복사        Esc 입력창 빠져나오기
+
+자주 생기는 문제
+  - 창이 바로 닫힘 / "tidak dapat ditulis"(쓸 수 없음): 폴더를 문서 폴더로 옮기세요.
+  - Windows SmartScreen 경고: "추가 정보" > "실행" (서명되지 않은 .bat 파일이라 뜸)
+  - "address already in use": 3000 포트 사용 중 -> KUHP-Viewer.bat 4000
+  - 브라우저가 안 열림: 직접 http://localhost:3000 접속
+
+법적 고지
+  읽기 보조 도구이며 법률 자문이 아닙니다. 수록 텍스트는 2023년 법률 제1호
+  원문(출처: pasal.id)이며, UU 1/2026 개정과 헌법재판소 결정은 반영되어 있지
+  않습니다. 법적 확인은 관보와 공식 정본을 따르세요.
+
+  소스 코드: https://github.com/smartdidori/KUHP_viewer

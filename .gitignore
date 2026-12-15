@@ -19,3 +19,6 @@ playwright-report/
 /js-pen.txt
 /pen-obj.txt
 /sample-api.txt
+/dist/
+/.next-standalone/
+/public/UU-1-2023-KUHP.pdf
