@@ -1,0 +1,21 @@
+node_modules/
+.next/
+data/kuhp.db
+data/kuhp.db-shm
+data/kuhp.db-wal
+# Raw sources (official PDF, pasal.id pages/bundles) — not redistributed; see README
+data/sumber/
+*.tsbuildinfo
+.env*.local
+data/kuhp.db.tmp
+data/kuhp.db.tmp-*
+ingest.log
+test-results/
+playwright-report/
+# Logs and old research dumps
+*.log
+/js-api.txt
+/js-load.txt
+/js-pen.txt
+/pen-obj.txt
+/sample-api.txt
