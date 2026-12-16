@@ -130,3 +130,52 @@ test("Pasal yang tidak ada menghasilkan 404", async ({ page }) => {
   const res = await page.goto("/pasal/9999");
   expect(res?.status()).toBe(404);
 });
+
+test("UI: ukuran teks dan Mode Baca disimpan lokal", async ({ page }) => {
+  await ready(page, "/pasal/1");
+  await page.getByRole("button", { name: "Perbesar teks" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-font", "lg");
+  await page.getByRole("button", { name: "Mode Baca" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-baca", "1");
+  await expect(page.locator(".reader-right")).toBeHidden();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-font", "lg");
+  await expect(page.locator("html")).toHaveAttribute("data-baca", "1");
+  await page.getByRole("button", { name: "Keluar Mode Baca" }).click();
+  await page.getByRole("button", { name: "Ukuran teks normal" }).click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-font", /.+/);
+  await expect(page.locator(".reader-right")).toBeVisible();
+});
+
+test("UI: pohon daftar isi menandai pasal aktif; Terakhir Dibaca muncul di beranda", async ({ page }) => {
+  await ready(page, "/");
+  await expect(page.getByRole("heading", { name: /Terakhir Dibaca/ })).toHaveCount(0);
+  await ready(page, "/pasal/5");
+  await expect(page.locator('.toc-tree a[aria-current="page"]')).toHaveText("Pasal 5");
+  await expect(page.locator(".tabs .tab").first()).toHaveAttribute("aria-current", "true");
+  await page.locator(".reader-bar").getByRole("link", { name: /Pasal 6/ }).click();
+  await expect(page).toHaveURL(/\/pasal\/6$/);
+  await ready(page, "/");
+  const recent = page.locator(".recent");
+  await expect(recent.getByRole("link")).toHaveText([/Pasal 6/, /Pasal 5/]);
+  await recent.getByRole("button", { name: "Hapus riwayat" }).click();
+  await expect(page.locator(".recent")).toHaveCount(0);
+});
+
+test("UI: daftar isi buka/tutup semua dan tautan bab membuka bab", async ({ page }) => {
+  await ready(page, "/daftar-isi#bab-2");
+  await expect(page.locator("#bab-2")).toHaveAttribute("open", "");
+  await page.getByRole("button", { name: "Tutup semua" }).click();
+  await expect(page.locator("details.toc-chapter[open]")).toHaveCount(0);
+  await page.getByRole("button", { name: "Buka semua" }).click();
+  await expect(page.locator("details.toc-chapter:not([open])")).toHaveCount(0);
+});
+
+test("UI: tanpa gulir horizontal pada lebar 320px", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  for (const url of ["/", "/daftar-isi", "/pasal/1", "/cari?q=pencurian", "/tersimpan"]) {
+    await page.goto(url);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, url).toBeLessThanOrEqual(0);
+  }
+});

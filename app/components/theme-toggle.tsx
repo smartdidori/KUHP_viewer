@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { IconMoon, IconSettings } from "./icons";
 
 type Theme = "light" | "dark" | "system";
 const LABEL: Record<Theme, string> = { system: "Tema: sistem", light: "Tema: terang", dark: "Tema: gelap" };
 const NEXT: Record<Theme, Theme> = { system: "light", light: "dark", dark: "system" };
-
-/** Inline script that applies the stored theme before first paint. */
-export const themeInitScript = `try{var t=localStorage.getItem('kuhp-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}`;
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("system");
@@ -29,8 +27,9 @@ export default function ThemeToggle() {
   }
 
   return (
-    <button type="button" className="theme-toggle" onClick={cycle} aria-label={`${LABEL[theme]}. Klik untuk mengganti.`}>
-      {theme === "dark" ? "☾ Gelap" : theme === "light" ? "☀ Terang" : "◐ Sistem"}
+    <button type="button" className="theme-toggle" onClick={cycle} aria-label={`${LABEL[theme]}. Klik untuk mengganti.`} title="Tema: sistem → terang → gelap">
+      {theme === "dark" ? <IconMoon size={17} /> : theme === "light" ? <span aria-hidden="true">☀</span> : <IconSettings size={17} />}
+      <span>{theme === "dark" ? "Gelap" : theme === "light" ? "Terang" : "Sistem"}</span>
     </button>
   );
 }

@@ -617,6 +617,7 @@ Fitur yang tidak memperkuat kepercayaan (ringkasan otomatis, opini hukum) sengaj
 | **F3** Halaman pasal & daftar isi | ✅ | Ayat/huruf/angka, penjelasan, breadcrumb, rujukan keluar/masuk, sorot `?ayat=`, daftar isi + saringan |
 | **F4** Bookmark, catatan, kutipan, riwayat | ✅ | Semua ada; tombol "Salin kutipan" + pintasan `c`, simpan dengan `s` |
 | **F5** Tema, responsif, a11y, e2e, README | ✅ | Tema, a11y, README; 12 uji e2e Playwright lulus |
+| **F6** Pembaruan UI/UX v1.1 ("Legal Explorer") | ✅ | Mengikuti `KUHP_2023_UIUX_Improvement_Plan.md` §9 dan desain `Eksplorasi KUHP 2023 Modern-3.png`: token desain baru, header navy + menu ikon, beranda dengan pilihan Buku + kartu Buku + *Terakhir Dibaca*, daftar isi dua panel (Bagian › Paragraf dipulihkan saat tampil), halaman pasal tiga kolom (pohon daftar isi, tab Naskah/Penjelasan, panel rujukan dengan cuplikan, kartu Sumber), bilah bawah (sebelum/sesudah, ukuran teks, Mode Baca) |
 
 ### 19.3 Sudah terverifikasi
 
@@ -627,6 +628,8 @@ Fitur yang tidak memperkuat kepercayaan (ringkasan otomatis, opini hukum) sengaj
 - ✅ Bug diperbaiki: simpan/hapus bookmark tidak memperbarui halaman (kurang `revalidatePath`); filter tidak langsung berubah saat diklik; server dev memuat ulang setiap kali SQLite ditulis.
 - ✅ Semua rute merespons dengan benar di server dev (`/`, `/cari`, `/pasal/[n]`, `/daftar-isi`, `/tersimpan`, `/api/health`; nomor tak dikenal → 404 / pesan).
 
+- ✅ v1.1 UI/UX (2026-12-16): 25 uji unit, 16 uji e2e (4 baru: ukuran teks & Mode Baca tersimpan, pohon daftar isi & *Terakhir Dibaca*, buka/tutup semua bab, tanpa gulir horizontal pada lebar 320px). Kontras semua pasangan warna baru ≥ 4,5:1.
+
 ### 19.4 Sisa pekerjaan
 
 Semua kriteria penerimaan v1.0 terpenuhi. Tersisa:
@@ -634,3 +637,4 @@ Semua kriteria penerimaan v1.0 terpenuhi. Tersisa:
 1. Bersihkan skrip inspeksi lama (`scripts/inspect-*`, `probe-*`, `*.txt` di root proyek).
 2. Keputusan terbuka §16 (KUHP lama, akses dari ponsel, ekspor catatan).
 3. Peta jalan v1.1 (§17): ekspor MD/PDF, saran saat mengetik.
+4. Sisa rencana UI/UX (lihat §9.1 rencana UI/UX): saran otomatis saat mengetik, pratinjau rujukan saat *hover*, saklar matikan riwayat, cari/urut/tag di Tersimpan, ekspor/impor JSON, uji aksesibilitas otomatis (axe).

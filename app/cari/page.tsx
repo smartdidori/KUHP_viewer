@@ -1,7 +1,9 @@
 import { searchArticles, getBooks, getAllChapters } from "@/db/queries/search";
 import { recordSearch } from "@/db/queries/user";
 import { renderSnippet } from "@/lib/parse-query";
+import { prettyHeading } from "@/lib/toc";
 import SearchFilters from "@/app/components/search-filters";
+import { IconChevronRight, IconSearch } from "@/app/components/icons";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
@@ -68,7 +70,7 @@ export default async function CariPage({ searchParams }: Props) {
   return (
     <>
       <div className="results-header">
-        <p className="eyebrow">Pencarian</p>
+        <p className="eyebrow">Hasil Pencarian</p>
         <h1>{q ? `Hasil untuk "${q}"` : "Cari pasal"}</h1>
         <p className="meta" aria-live="polite" role="status">
           {result?.kind === "article"
@@ -79,17 +81,20 @@ export default async function CariPage({ searchParams }: Props) {
         </p>
       </div>
 
-      <form action="/cari" method="get" className="search-form" role="search" style={{ marginTop: 0 }}>
-        <label htmlFor="q" className="sr-only">Cari pasal atau kata kunci</label>
-        <input
-          id="q"
-          name="q"
-          className="search-input"
-          type="search"
-          defaultValue={q}
-          placeholder="Nomor pasal, kata kunci, atau &quot;frasa&quot;"
-          autoComplete="off"
-        />
+      <form action="/cari" method="get" className="search-form search-sticky" role="search">
+        <div className="search-field">
+          <IconSearch size={19} className="search-icon" />
+          <label htmlFor="q" className="sr-only">Cari pasal atau kata kunci</label>
+          <input
+            id="q"
+            name="q"
+            className="search-input"
+            type="search"
+            defaultValue={q}
+            placeholder="Nomor pasal, kata kunci, atau &quot;frasa&quot;"
+            autoComplete="off"
+          />
+        </div>
         {bookId ? <input type="hidden" name="buku" value={String(bookId)} /> : null}
         {chapterId ? <input type="hidden" name="bab" value={String(chapterId)} /> : null}
         {bodyOnly ? <input type="hidden" name="penjelasan" value="0" /> : null}
@@ -99,7 +104,7 @@ export default async function CariPage({ searchParams }: Props) {
       {q && books.length > 0 && (
         <SearchFilters
           books={books.map((b) => ({ id: b.id, label: `Buku ${b.urutan}` }))}
-          chapters={chapters.map((c) => ({ id: c.id, bookId: c.book_id, label: c.judul }))}
+          chapters={chapters.map((c) => ({ id: c.id, bookId: c.book_id, label: prettyHeading(c.judul) }))}
         />
       )}
 
@@ -114,7 +119,8 @@ export default async function CariPage({ searchParams }: Props) {
 
       {result && result.kind !== "article" && result.hits.length === 0 && (
         <p className="empty">
-          Tidak ada hasil untuk <strong>{q}</strong>. Coba kata kunci lain, hapus filter, atau telusuri{" "}
+          Tidak ada hasil untuk <strong>{q}</strong>. Periksa ejaan, coba kata dasar atau sinonim
+          {bookId || chapterId || bodyOnly ? <>, <Link href={`/cari?q=${encodeURIComponent(q)}`}>hapus filter</Link></> : null}, atau telusuri{" "}
           <Link href="/daftar-isi">Daftar Isi</Link>.
         </p>
       )}
@@ -127,8 +133,9 @@ export default async function CariPage({ searchParams }: Props) {
                 <div className="result-top">
                   <span className="result-pasal">Pasal {hit.nomor}{hit.judul ? ` — ${hit.judul}` : ""}</span>
                   <span className="result-loc">
-                    {[hit.book_judul, hit.chapter_judul].filter(Boolean).join(" › ")}
+                    {[hit.book_judul, hit.chapter_judul].filter((x): x is string => Boolean(x)).map(prettyHeading).join(" › ")}
                   </span>
+                  <IconChevronRight size={16} className="result-chev" />
                 </div>
                 <p
                   className="result-snippet"

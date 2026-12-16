@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Link from "next/link";
-import fs from "node:fs";
-import path from "node:path";
-
-// The official PDF ships in public/ only in the packaged build (not in git).
-const PDF_FILE = "UU-1-2023-KUHP.pdf";
-const hasPdf = () => fs.existsSync(path.join(process.cwd(), "public", PDF_FILE));
+import { hasPdf, PDF_FILE } from "@/lib/source";
 import KeyboardShortcuts from "./components/keyboard-shortcuts";
-import ThemeToggle, { themeInitScript } from "./components/theme-toggle";
+import ThemeToggle from "./components/theme-toggle";
+import { initScript } from "@/lib/init-script";
+import AppNav from "./components/app-nav";
+import { IconScale } from "./components/icons";
 
 export const metadata: Metadata = {
   title: "Pencarian KUHP — UU No. 1 Tahun 2023",
@@ -20,24 +18,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: initScript }} />
       </head>
       <body>
         <a href="#konten" className="skip-link">Lompat ke konten</a>
         <KeyboardShortcuts />
         <header className="site-header">
           <div className="header-inner">
-            <Link href="/" className="brand">
-              KUHP <span>2023</span>
+            <Link href="/" className="brand" aria-label="KUHP 2023 Legal Explorer — Beranda">
+              <IconScale size={30} className="brand-icon" />
+              <span className="brand-text">
+                <span className="brand-name">KUHP <b>2023</b></span>
+                <span className="brand-sub">Legal Explorer</span>
+              </span>
             </Link>
-            <div className="header-tools">
-              <nav className="nav" aria-label="Navigasi utama">
-                <Link href="/">Cari</Link>
-                <Link href="/daftar-isi">Daftar Isi</Link>
-                <Link href="/tersimpan">Tersimpan</Link>
-              </nav>
-              <ThemeToggle />
-            </div>
+            <AppNav />
+            <ThemeToggle />
           </div>
         </header>
         <main id="konten">
